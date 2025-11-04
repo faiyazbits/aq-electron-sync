@@ -1,0 +1,121 @@
+.file-upload-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.upload-card {
+  width: 100%;
+  max-width: 700px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.upload-card .ant-card-body {
+  padding: 40px;
+}
+
+.upload-section {
+  margin-top: 30px;
+  margin-bottom: 20px;
+}
+
+.upload-section .ant-upload-drag {
+  border-radius: 8px;
+  border: 2px dashed #d9d9d9;
+  transition: all 0.3s ease;
+}
+
+.upload-section .ant-upload-drag:hover {
+  border-color: #1890ff;
+}
+
+.upload-section .ant-upload-drag-icon {
+  font-size: 64px;
+  color: #1890ff;
+}
+
+.upload-section .ant-upload-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.85);
+  margin-top: 16px;
+}
+
+.upload-section .ant-upload-hint {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.progress-section {
+  margin-top: 24px;
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.progress-section .ant-progress {
+  margin-bottom: 12px;
+}
+
+.error-section {
+  margin-top: 24px;
+}
+
+.success-section {
+  margin-top: 24px;
+}
+
+.file-details-card {
+  margin-top: 16px;
+  background-color: #f9f9f9;
+}
+
+.file-details-card h4 {
+  margin-bottom: 16px;
+  color: #1890ff;
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row .ant-typography {
+  margin: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .upload-card .ant-card-body {
+    padding: 24px;
+  }
+
+  .upload-section .ant-upload-drag-icon {
+    font-size: 48px;
+  }
+
+  .upload-section .ant-upload-text {
+    font-size: 14px;
+  }
+
+  .file-upload-container {
+    padding: 10px;
+  }
+}
