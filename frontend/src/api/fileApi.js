@@ -61,3 +61,70 @@ export const uploadFile = async (file, onProgress) => {
     }
   }
 };
+
+/**
+ * Get list of all uploaded files from backend
+ * @returns {Promise} - Array of file metadata
+ */
+export const getFileList = async () => {
+  try {
+    const response = await apiClient.get('/api/files');
+    return response.data.files;
+  } catch (error) {
+    if (error.response) {
+      throw new Error(error.response.data.message || 'Failed to get file list');
+    } else if (error.request) {
+      throw new Error('No response from server. Please check if the backend is running.');
+    } else {
+      throw new Error(error.message || 'Failed to get file list');
+    }
+  }
+};
+
+/**
+ * Get metadata for a specific file
+ * @param {string} filename - The filename to get metadata for
+ * @returns {Promise} - File metadata
+ */
+export const getFileMetadata = async (filename) => {
+  try {
+    const response = await apiClient.get(`/api/files/${encodeURIComponent(filename)}`);
+    return response.data;
+  } catch (error) {
+    if (error.response) {
+      const { status, data } = error.response;
+      if (status === 404) {
+        throw new Error('File not found');
+      }
+      throw new Error(data.message || 'Failed to get file metadata');
+    } else if (error.request) {
+      throw new Error('No response from server. Please check if the backend is running.');
+    } else {
+      throw new Error(error.message || 'Failed to get file metadata');
+    }
+  }
+};
+
+/**
+ * Delete a file from backend
+ * @param {string} filename - The filename to delete
+ * @returns {Promise} - Response data from the server
+ */
+export const deleteFile = async (filename) => {
+  try {
+    const response = await apiClient.delete(`/api/files/${encodeURIComponent(filename)}`);
+    return response.data;
+  } catch (error) {
+    if (error.response) {
+      const { status, data } = error.response;
+      if (status === 404) {
+        throw new Error('File not found');
+      }
+      throw new Error(data.message || 'Failed to delete file');
+    } else if (error.request) {
+      throw new Error('No response from server. Please check if the backend is running.');
+    } else {
+      throw new Error(error.message || 'Failed to delete file');
+    }
+  }
+};

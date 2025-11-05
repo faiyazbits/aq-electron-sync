@@ -1,0 +1,77 @@
+.file-list-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0;
+}
+
+.file-list-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.file-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.file-list-header > div:first-child {
+  flex: 1;
+  min-width: 200px;
+}
+
+.file-sync-info {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #e6f7ff;
+  border-radius: 4px;
+  border: 1px solid #91d5ff;
+}
+
+/* Table customizations */
+.ant-table-thead > tr > th {
+  background-color: #fafafa;
+  font-weight: 600;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background-color: #f5f5f5;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .file-list-container {
+    padding: 12px;
+  }
+
+  .file-list-header {
+    flex-direction: column;
+  }
+
+  .file-list-header > div:first-child {
+    width: 100%;
+  }
+
+  .ant-space {
+    width: 100%;
+  }
+
+  .ant-space .ant-btn {
+    flex: 1;
+  }
+}
+
+/* Status tags */
+.ant-tag {
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Button spacing */
+.ant-space-item {
+  display: flex;
+  align-items: center;
+}

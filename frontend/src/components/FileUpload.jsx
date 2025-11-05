@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Upload, Button, Progress, Alert, message, Card, Typography } from 'antd';
 import { InboxOutlined, UploadOutlined } from '@ant-design/icons';
 import { uploadFile } from '../api/fileApi';
+import FileList from './FileList';
 import './FileUpload.css';
 
 const { Dragger } = Upload;
@@ -15,6 +16,7 @@ const FileUpload = () => {
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadedFile, setUploadedFile] = useState(null);
   const [error, setError] = useState(null);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   /**
    * Validate file before upload
@@ -47,6 +49,9 @@ const FileUpload = () => {
       message.success('File uploaded successfully!');
       setUploadedFile(response.file);
       setUploadProgress(100);
+
+      // Trigger file list refresh
+      setRefreshTrigger(prev => prev + 1);
     } catch (err) {
       // Error
       const errorMessage = err.message || 'Failed to upload file';
@@ -171,6 +176,9 @@ const FileUpload = () => {
           </div>
         )}
       </Card>
+
+      {/* File List Section */}
+      <FileList refreshTrigger={refreshTrigger} />
     </div>
   );
 };
